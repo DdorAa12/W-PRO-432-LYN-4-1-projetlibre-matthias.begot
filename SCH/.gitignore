@@ -1,0 +1,63 @@
+.gitlab-ci.yml
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.idea
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Linux
+*.swp
+*~
+
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Unity crash reports
+[Cc]rash/
+
+# Auto-generated files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+
+# IDE specific files
+.idea/
+.vscode/
+*.userprefs
+*.iml
+
+# Logs and databases
+*.log
+*.stackdump
+
+# Built application files
+*.apk
+*.aab
+*.exe
+*.app
+*.unitypackage
+
+# Git-specific
+.DS_Store
+.git/
+Thumbs.db

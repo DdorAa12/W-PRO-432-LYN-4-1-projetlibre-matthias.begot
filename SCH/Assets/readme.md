@@ -1,0 +1,1 @@
+Ceci est le dossier principal où tous les assets (modèles 3D, scripts, textures, etc.) seront stockés.

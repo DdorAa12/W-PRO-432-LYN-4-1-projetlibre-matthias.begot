@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des QCM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #eaf6ff 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            width: 100vw;
+            box-sizing: border-box;
+        }
+        .container {
+            width: 100vw;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0 0 40px 0;
+            background: transparent;
+            box-sizing: border-box;
+        }
+        .header {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 38px 30px 18px 30px;
+        }
+        h2 {
+            margin: 0;
+            font-size: 2rem;
+            color: #0074ba;
+            letter-spacing: -1px;
+        }
+        .add-btn {
+            background: #0087f7;
+            color: #fff;
+            padding: 9px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+            box-shadow: 0 2px 7px #e2f1ff;
+            text-decoration: none;
+        }
+        .add-btn:hover {
+            background: #005fa3;
+        }
+        .table-wrapper {
+            width: 100vw;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+        }
+        table {
+            width: 96vw;
+            max-width: 1360px;
+            border-collapse: collapse;
+            background: #fafcff;
+            overflow: hidden;
+            box-shadow: 0 2px 12px #e9f5ff33;
+        }
+        th, td {
+            padding: 13px 16px;
+            text-align: left;
+        }
+        th {
+            background: #f5faff;
+            color: #0066aa;
+            font-size: 1.07em;
+            font-weight: 600;
+            border-bottom: 2px solid #e0e9f0;
+        }
+        tr {
+            transition: background 0.12s;
+        }
+        tr:hover {
+            background: #eaf6ff;
+        }
+        td a {
+            color: #0087f7;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.14s;
+        }
+        td a:hover {
+            color: #005fa3;
+            text-decoration: underline;
+        }
+        .empty-row td {
+            text-align: center;
+            color: #aaa;
+            font-size: 1.1em;
+            padding: 32px 0;
+        }
+        @media (max-width: 1100px) {
+            table { width: 99vw; max-width: 99vw;}
+            .header { padding: 24px 7vw 12px 7vw;}
+        }
+        @media (max-width: 700px) {
+            .header { flex-direction: column; gap: 7px; padding: 14px 3vw 8px 3vw;}
+            h2 { font-size: 1.18rem; text-align:center;}
+            table, th, td { font-size: 0.97em;}
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Liste des QCM</h2>
+        <a href="{% url 'qcm_upload' %}" class="add-btn" title="Importer un QCM">+ Ajouter</a>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <tr>
+                <th>Titre</th>
+                <th>Nombre de questions</th>
+            </tr>
+            {% for t in titres %}
+            <tr>
+                <td><a href="{% url 'qcm_questions_list' t.id %}">{{ t.titre }}</a></td>
+                <td>{{ t.nb_qcm }}</td>
+            </tr>
+            {% empty %}
+            <tr class="empty-row">
+                <td colspan="2">Aucun QCM trouvé.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+</body>
+</html>

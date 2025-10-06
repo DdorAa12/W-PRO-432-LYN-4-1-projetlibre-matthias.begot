@@ -1,0 +1,1 @@
+Ce dossier contient les shaders personnalisés (.shader) utilisés pour créer des effets visuels spécifiques dans l'application, tels que la simulation du flux sanguin.  

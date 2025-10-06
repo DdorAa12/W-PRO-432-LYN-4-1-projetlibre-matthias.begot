@@ -1,0 +1,1 @@
+Ce dossier est destiné à stocker les fichiers de données qui peuvent être chargés dynamiquement au runtime. Cela inclut les données anatomiques, les questions de quiz, et d'autres informations essentielles.

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Questions - {{ titre.titre }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #eaf6ff 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100vw;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0 0 35px 0;
+            background: transparent;
+            box-sizing: border-box;
+        }
+        .header {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 36px 30px 18px 30px;
+        }
+        h2 {
+            margin: 0;
+            font-size: 1.6rem;
+            color: #0074ba;
+            letter-spacing: -1px;
+        }
+        .back-btn {
+            background: #0087f7;
+            color: #fff;
+            padding: 8px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: #005fa3;
+        }
+        .notif {
+            display: none;
+            background: #e2ffd8;
+            color: #146d17;
+            border-radius: 8px;
+            padding: 11px 18px;
+            font-weight: 600;
+            max-width: 360px;
+            margin: 0 auto 18px auto;
+            text-align: center;
+        }
+        .table-wrapper {
+            width: 100vw;
+            overflow-x: auto;
+        }
+        table {
+            width: 96vw;
+            max-width: 1360px;
+            margin: 0 auto 8px auto;
+            border-collapse: collapse;
+            background: #fafcff;
+            overflow: hidden;
+            box-shadow: 0 2px 12px #e9f5ff33;
+        }
+        th, td {
+            padding: 13px 14px;
+            text-align: left;
+        }
+        th {
+            background: #f5faff;
+            color: #0066aa;
+            font-size: 1.08em;
+            font-weight: 600;
+            border-bottom: 2px solid #e0e9f0;
+            white-space: nowrap;
+        }
+        tr {
+            transition: background 0.12s;
+        }
+        tr:hover {
+            background: #eaf6ff;
+        }
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #d33;
+            font-size: 1.13em;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 6px;
+            padding: 5px 13px;
+            transition: background 0.14s, color 0.13s;
+        }
+        .delete-btn:hover {
+            background: #ffecec;
+            color: #f00;
+        }
+        .empty-row td {
+            text-align: center;
+            color: #aaa;
+            font-size: 1.1em;
+            padding: 32px 0;
+        }
+        .answers-cell {
+            font-size: 1.01em;
+            line-height: 1.6;
+        }
+        .answers-cell span {
+            display: inline-block;
+            margin-right: 14px;
+            margin-bottom: 14px;
+            background: #f0f4fa;
+            border-radius: 5px;
+            padding: 3px 9px 3px 7px;
+            font-weight: 500;
+            color: #235184;
+        }
+        .answers-cell .correct {
+            background: #e4ffde;
+            color: #0b8a30;
+            font-weight: bold;
+            border: 1.2px solid #77d48b;
+        }
+        @media (max-width: 1100px) {
+            table { width: 99vw; max-width: 99vw;}
+            .header { padding: 24px 7vw 12px 7vw;}
+        }
+        @media (max-width: 700px) {
+            .header { flex-direction: column; gap: 7px; padding: 14px 3vw 8px 3vw;}
+            h2 { font-size: 1.08rem; text-align:center;}
+            table, th, td { font-size: 0.98em;}
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <a href="{% url 'qcm_titre_list' %}" class="back-btn">← Retour QCM</a>
+        <h2>Questions du QCM&nbsp;: {{ titre.titre }}</h2>
+        <span style="width:80px;"></span>
+    </div>
+    <div id="notif" class="notif"></div>
+    <div class="table-wrapper">
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Question</th>
+                <th>Réponses</th>
+                <th>Supprimer</th>
+            </tr>
+            {% for q in questions %}
+            <tr id="row-{{ q.id }}">
+                <td>{{ forloop.counter }}</td>
+                <td>{{ q.question }}</td>
+                <td class="answers-cell">
+                    <span {% if q.reponse == "A" %}class="correct"{% endif %}><b>A</b>. {{ q.reponse_a }}</span>
+                    <span {% if q.reponse == "B" %}class="correct"{% endif %}><b>B</b>. {{ q.reponse_b }}</span>
+                    <span {% if q.reponse == "C" %}class="correct"{% endif %}><b>C</b>. {{ q.reponse_c }}</span>
+                    <span {% if q.reponse == "D" %}class="correct"{% endif %}><b>D</b>. {{ q.reponse_d }}</span>
+                    <span {% if q.reponse == "E" %}class="correct"{% endif %}><b>E</b>. {{ q.reponse_e }}</span>
+                </td>
+                <td>
+                    <button class="delete-btn" onclick="deleteQuestion({{ q.id }})" title="Supprimer">✖</button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr class="empty-row">
+                <td colspan="4">Aucune question pour ce QCM.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+<script>
+    function deleteQuestion(id) {
+        if (!confirm("Supprimer cette question ?")) return;
+        fetch("/api/qcm/" + id + "/", {
+            method: "DELETE",
+            headers: {"X-CSRFToken": "{{ csrf_token }}"}
+        })
+            .then(res => {
+                if (res.status === 204) {
+                    document.getElementById("row-" + id).remove();
+                    showNotif("Question supprimée avec succès.");
+                } else {
+                    alert("Erreur lors de la suppression");
+                }
+            });
+    }
+    function showNotif(msg) {
+        var notif = document.getElementById("notif");
+        notif.textContent = msg;
+        notif.style.display = "block";
+        setTimeout(() => { notif.style.display = "none"; }, 1500);
+    }
+</script>
+</body>
+</html>

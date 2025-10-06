@@ -1,0 +1,1 @@
+Ce dossier contient les modèles 3D importés ou créés (ex. CuisseModel.fbx, MuscleModel.fbx)

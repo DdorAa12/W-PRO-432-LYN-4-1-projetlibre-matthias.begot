@@ -1,0 +1,1 @@
+Ce dossier contient tous les modèles 3D nécessaires au projet, organisés pour une gestion facile et une réutilisation efficace.

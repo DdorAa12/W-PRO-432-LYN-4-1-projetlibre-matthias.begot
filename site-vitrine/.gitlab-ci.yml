@@ -1,0 +1,43 @@
+stages:
+            - deploy
+variables:
+    GIT_STRATEGY: none
+    GIT_SUBMODULE_STRATEGY: none
+
+deploy_to_github:
+    stage: deploy
+    script: 
+        - echo $GITLAB_USER_LOGIN
+        -
+            if [[ "$GITLAB_USER_LOGIN" == "matthias.begot" ]]; then
+          export GITHUB_USERNAME=$GITHUB_USERNAME_MATTHIAS;
+          export GITHUB_TOKEN="$GITHUB_TOKEN_MATTHIAS";
+            elif [[ "$GITLAB_USER_LOGIN" == "dora1210" ]]; then
+          export GITHUB_USERNAME=$GITHUB_USERNAME_DORA;
+          export GITHUB_TOKEN=$GITHUB_TOKEN_DORA;  
+            elif [[ "$GITLAB_USER_LOGIN" == "Hugo.Na" ]]; then
+          export GITHUB_USERNAME=$GITHUB_USERNAME_HUGO;
+          export GITHUB_TOKEN=$GITHUB_TOKEN_HUGO; 
+            elif [[ "$GITLAB_USER_LOGIN" == "matgibert" ]]; then
+          export GITHUB_USERNAME=$GITHUB_USERNAME_MATEO;
+          export GITHUB_TOKEN=$GITHUB_TOKEN_MATEO;
+            else
+          export GITHUB_USERNAME=$GITHUB_USERNAME_THYSSEM;
+          export GITHUB_TOKEN=$GITHUB_TOKEN_THYSSEM;          
+        - fi
+        - echo $GITHUB_USERNAME
+        - echo $GITHUB_TOKEN  
+        - git clone https://$GITHUB_USERNAME:$GITHUB_TOKEN@github.com/bgo-mat/SCH.git temp_folder
+        - git clone https://$CI_GITLAB_USERNAME:$CI_GITLAB_TOKEN_MATEO@gitlab.com/projet_libre/site-vitrine.git temp_gitlab
+        - cd temp_gitlab
+        - git checkout main
+        - mkdir -p ../temp_folder/Site
+        - cp -r * ../temp_folder/Site/ 
+        - cd ../temp_folder
+        - git config --global user.name "$GITLAB_USER_LOGIN"
+        - git config --global user.email "${GITLAB_USER_LOGIN}@example.com"
+        - git add .
+        - git commit -m "Déploiement automatique gitlab pour (site vitrine) de $GITLAB_USER_LOGIN"
+        - git push origin main
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "main"'

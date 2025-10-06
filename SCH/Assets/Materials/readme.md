@@ -1,0 +1,1 @@
+Ce dossier contient les matériaux (.mat) appliqués aux modèles 3D, définissant leurs propriétés visuelles (couleurs, textures, shaders).

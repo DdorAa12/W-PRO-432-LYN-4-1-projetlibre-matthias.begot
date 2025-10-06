@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload QCM Médecine (.xlsx/.csv)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e5f1fa 0%, #f7ffed 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .main-container {
+            width: 500px;
+            position: relative;
+            margin: 60px auto 0;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.09), 0 1.5px 6px rgba(0,0,0,0.03);
+            padding: 38px 22px 26px 22px;
+        }
+        .back-btn {
+            color: black;
+            position: absolute;
+            top:10px;
+            left: 10px;
+            font-size: 0.7rem;
+            font-weight: 400;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+        h2 {
+            text-align: center;
+            color: #0087F7;
+            margin-bottom: 18px;
+        }
+        label[for="titre-input"] {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            margin-top: 6px;
+            color: #184863;
+        }
+        #titre-input {
+            width: 100%;
+            font-size: 1.06rem;
+            border-radius: 7px;
+            border: 1.5px solid #b3cee8;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border 0.18s;
+        }
+        #titre-input:focus {
+            border-color: #0087F7;
+        }
+        .drop-zone {
+            width: 100%;
+            min-height: 90px;
+            padding: 32px 0;
+            border: 2.2px dashed #0087F7;
+            border-radius: 11px;
+            text-align: center;
+            color: #0087F7;
+            margin-bottom: 24px;
+            background: #f4fbff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.22s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .drop-zone.dragover {
+            background: #e8f6ff;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .submit-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 13px 38px;
+            font-size: 1.12rem;
+            font-weight: 600;
+            background: #0087F7;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #e3f2fd;
+            transition: background 0.17s;
+        }
+        .submit-btn:hover {
+            background: #056bb2;
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <a href="{% url 'qcm_titre_list' %}" class="back-btn">← Retour à la liste des QCM</a>
+    <h2>Importer un QCM Médecine<br>(Excel ou CSV)</h2>
+    <form id="upload-form" method="post" enctype="multipart/form-data" action="{{ api_url }}">
+        {% csrf_token %}
+
+        <label for="titre-input">Titre du QCM <span style="color:red">*</span></label>
+        <input type="text" name="titre" id="titre-input" placeholder="Exemple : QCM Concours 2025 - Biologie" required autocomplete="off" />
+
+        <label class="drop-zone" id="drop-zone">
+            <span id="drop-message">Cliquez ou déposez un fichier .xlsx ou .csv ici</span>
+            <input type="file" name="file" id="file-input" accept=".xlsx,.csv" required />
+        </label>
+
+        <button type="submit" class="submit-btn">Importer</button>
+    </form>
+</div>
+<script>
+    // Drag and drop
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            document.getElementById('drop-message').textContent = e.dataTransfer.files[0].name;
+        }
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) {
+            document.getElementById('drop-message').textContent = fileInput.files[0].name;
+        }
+    });
+</script>
+</body>
+</html>

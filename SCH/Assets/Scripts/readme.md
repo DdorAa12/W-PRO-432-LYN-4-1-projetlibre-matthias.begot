@@ -1,0 +1,1 @@
+Ce dossier contient tous les scripts C# du projet, organisés par fonctionnalité. Cela permet de maintenir une structure claire et facilite la gestion et la maintenance du code.
